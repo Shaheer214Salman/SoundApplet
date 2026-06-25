@@ -1,0 +1,171 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "appearance-page",
+      "panel-page",
+      "eq-backend-page",
+      "easyeffects-page"
+    ],
+    "appearance-page": {
+      "type": "page",
+      "title": "Appearance",
+      "sections": [
+        "theme-section"
+      ]
+    },
+    "theme-section": {
+      "type": "section",
+      "title": "Sound Applet Theme",
+      "keys": [
+        "color-theme"
+      ]
+    },
+    "panel-page": {
+      "type": "page",
+      "title": "Panel",
+      "sections": [
+        "panel-section"
+      ]
+    },
+    "panel-section": {
+      "type": "section",
+      "title": "Panel Button",
+      "keys": [
+        "use-custom-icon",
+        "custom-icon",
+        "panel-label"
+      ]
+    },
+    "eq-backend-page": {
+      "type": "page",
+      "title": "Equalizer",
+      "sections": [
+        "eq-backend-section"
+      ]
+    },
+    "eq-backend-section": {
+      "type": "section",
+      "title": "Bass / Treble Backend",
+      "keys": [
+        "eq-backend",
+        "eq-backend-status"
+      ]
+    },
+    "easyeffects-page": {
+      "type": "page",
+      "title": "EasyEffects",
+      "sections": [
+        "easyeffects-section"
+      ]
+    },
+    "easyeffects-section": {
+      "type": "section",
+      "title": "EasyEffects Preset",
+      "keys": [
+        "enable-easyeffects",
+        "easyeffects-preset",
+        "easyeffects-auto-load",
+        "easyeffects-preset-list"
+      ]
+    }
+  },
+  "eq-backend": {
+    "type": "combobox",
+    "default": "easyeffects",
+    "description": "EQ Backend",
+    "tooltip": "EasyEffects: bass/treble drive an EasyEffects preset (requires EasyEffects installed and the preset loaded). PipeWire (built-in): the applet creates its own always-on bass/treble filter in PipeWire — works without EasyEffects, but writes a config file under ~/.config/pipewire/pipewire.conf.d/ and restarts PipeWire/WirePlumber when you switch into or out of this mode.",
+    "options": {
+      "EasyEffects (preset-based)": "easyeffects",
+      "PipeWire (built-in, no EasyEffects needed)": "pipewire"
+    }
+  },
+  "eq-backend-status": {
+    "type": "generic",
+    "default": "",
+    "description": "Backend status:",
+    "tooltip": "Shows whether the selected EQ backend is currently active and working"
+  },
+  "color-theme": {
+    "type": "combobox",
+    "default": "win11-dark",
+    "description": "Theme",
+    "tooltip": "Light and Dark use Windows 11 Fluent glass style. Desktop theme uses your cinnamon.css (add the CSS snippet to it).",
+    "options": {
+      "Light (Windows 11)": "win11-light",
+      "Dark (Windows 11)": "win11-dark",
+      "Desktop theme (cinnamon.css)": "desktop"
+    }
+  },
+  "use-custom-icon": {
+    "type": "switch",
+    "default": false,
+    "description": "Use custom panel icon",
+    "tooltip": "Replace the default audio-speakers-symbolic icon"
+  },
+  "custom-icon": {
+    "dependency": "use-custom-icon",
+    "type": "iconfilechooser",
+    "default": "",
+    "description": "Panel icon",
+    "tooltip": "Custom icon for the panel button (use symbolic icons for best results)"
+  },
+  "panel-label": {
+    "type": "entry",
+    "default": "",
+    "description": "Panel label text",
+    "tooltip": "Text next to the icon. Leave empty to hide."
+  },
+  "enable-easyeffects": {
+    "type": "switch",
+    "default": false,
+    "description": "Enable EasyEffects preset loading",
+    "tooltip": "Automatically load an EasyEffects preset"
+  },
+  "easyeffects-preset": {
+    "dependency": "enable-easyeffects",
+    "type": "entry",
+    "default": "applet",
+    "description": "EasyEffects preset name",
+    "tooltip": "Name of the EasyEffects preset to load (e.g., 'applet', 'music', 'gaming')"
+  },
+  "easyeffects-auto-load": {
+    "dependency": "enable-easyeffects",
+    "type": "switch",
+    "default": true,
+    "description": "Auto-load on applet start",
+    "tooltip": "Load the preset when the applet starts and when settings change"
+  },
+  "easyeffects-preset-list": {
+    "dependency": "enable-easyeffects",
+    "type": "generic",
+    "default": "",
+    "description": "Available presets:",
+    "tooltip": "List of available EasyEffects presets found on your system"
+  },
+  "eq-bass-boost": {
+    "type": "generic",
+    "default": false,
+    "description": "Bass Boost state (popup toggle, no settings UI)"
+  },
+  "eq-loudness": {
+    "type": "generic",
+    "default": false,
+    "description": "Loudness state (popup toggle, no settings UI)"
+  },
+  "eq-surround": {
+    "type": "generic",
+    "default": false,
+    "description": "Surround state (popup toggle, no settings UI)"
+  },
+  "eq-bass": {
+    "type": "generic",
+    "default": 50,
+    "description": "Bass slider position (popup slider, no settings UI)"
+  },
+  "eq-treble": {
+    "type": "generic",
+    "default": 50,
+    "description": "Treble slider position (popup slider, no settings UI)"
+  }
+}
